@@ -14,7 +14,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/youtube-app-1')
 .then(()=>{console.log("Mongo DB Connected")})
 .catch((err)=> console.log('Mongo Error', err))
 
-// Schema
+// Schema 
 const userSchema = new mongoose.Schema({
     firstname: {
         type: String,
@@ -113,7 +113,7 @@ app.post('/api/users', async(req, res) => {
     });
     
     // console.log("result", result)
-    return res.status(200).json({msg: "Success"});
+    return res.status(200).json({msg: "Success"}); 
     // users.push({...body, id: users.length+1});
     // fs.writeFile('./MOCK_DATA.json', JSON.stringify(users), (err, data)=>{
     //     return res.status(201).json({status: "success", id: users.length})
@@ -121,4 +121,4 @@ app.post('/api/users', async(req, res) => {
 })
 
 
-app.listen(PORT, ()=> console.log(`Server started at PORT:${PORT}`))
+app.listen(PORT, ()=> console.log(`Server started at PORT:${PORT}`));

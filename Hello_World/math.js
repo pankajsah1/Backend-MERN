@@ -1,4 +1,4 @@
-function add (a, b){               // file like hello.js is also called MODULE
+function add(a, b){
     return a+b;
 }
 
@@ -7,8 +7,6 @@ function sub(a, b){
 }
 
 module.exports = {
-//    addFn: add,
-//    subFn: sub
-     add,
-     sub
-};
+    add,
+    sub
+}

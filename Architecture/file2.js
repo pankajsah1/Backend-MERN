@@ -15,7 +15,7 @@ const fs = require('fs');
 // // console.log(result);
 
 // //Non Blocking request
-// fs.readFile("./contact.txt","utf-8", (err, result) => {
+// fs.readFile("./contact.txt","utf-8", (err result) => {
 //     console.log(result)
 // });
 

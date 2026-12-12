@@ -1,3 +1,3 @@
-const {add, sub} = require("./math")
+const{add, sub} = require('./math')
 
-console.log("Math value is : ", add(3,5));
+console.log("The addition of two nuber is : ", add(5, 6));

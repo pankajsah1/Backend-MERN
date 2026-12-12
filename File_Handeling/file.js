@@ -17,6 +17,7 @@ const fs = require("fs");        // fs => file system
 //     }
 // })
 
+
 // fs.appendFileSync("./test.txt", new Date().getDate().toLocaleString());
 
 fs.appendFileSync("./test.txt", `${Date.now()}Hey There \n`);
