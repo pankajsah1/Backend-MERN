@@ -11,12 +11,14 @@
     <title> Home Page </title>
 </head>
 <body>
-    <h1>URL SHORTENER</h1>
+    <div>
+        <h1>URL SHORTENER</h1>
     <% if (locals.id) { %>
      <p>URL Generated: http://localhost:8000/url/<%= id %></p>
     <% } %>
+    </div>
     <div>
-        <form method="POST" action="/url">
+        <form method="post" action="/url">
             <label> Enter your Original URL: </label>
             <input 
              type="text"
@@ -25,6 +27,7 @@
              <button type="submit">Generate</button>
         </form>
     </div>
+    <br>
     <div>
         <% if (locals.urls) { %>
          <table>

@@ -11,7 +11,11 @@ const urlSchema = new mongoose.Schema({
         required: true,
     },
     visitHistory: [{ timestamp: {type: Number}}],
-    defaul: []
+    createdBy:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'users'
+    },
+    default: []
 },  
 {timestamps: true}
 )

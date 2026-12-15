@@ -12,7 +12,8 @@ async function handleGenerateSortURL(req, res){
     await URL.create({
         shortId: shortID,
         redirectURL: body.url,
-        visitedHistory: [], 
+        visitHistory: [], 
+        createdBy: req.user._id
     })
     return res.render("home", {
         id: shortID
