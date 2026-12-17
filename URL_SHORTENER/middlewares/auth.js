@@ -10,7 +10,7 @@ async function restrictToLoggedInUserOnly(req, res, next){
     const user = await getUser(userUid)
 
     console.log("User found:", user);
-    if(!user) return res.redirect('/login')
+    if(!user) return res.redirect('/login');
 
     req.user = user;
     next();
@@ -18,12 +18,28 @@ async function restrictToLoggedInUserOnly(req, res, next){
 }
 
 async function checkAuth(req, res, next){
-    const userUid = req.cookies?.uid;
+    // const userUid = req.cookies?.uid;
 
-    const user = await getUser(userUid)
+    // const user = await getUser(userUid)
 
-    req.user = user;
-    next();
+    // req.user = user;
+    // next();
+
+    const token = req.cookies?.uid;
+
+    if (!token) {
+        req.user = null;
+        return next();
+    }
+
+    try {
+        const user = getUser(token);
+        req.user = user;
+    } catch (err) {
+        req.user = null;
+    }
+
+    return next();
 }
 
 module.exports = {
