@@ -3,7 +3,8 @@ const {connectToMongoDb} = require('./connections')
 const URL = require('./models/url')
 const path = require('path')
 const cookieParser = require('cookie-parser')
-const {restrictToLoggedInUserOnly, checkAuth} = require('./middlewares/auth')
+// const {restrictToLoggedInUserOnly, checkAuth} = require('./middlewares/auth')
+const {checkForAuthentication, restrictTo} = require('./middlewares/auth')
 
 const urlRoute = require('./routes/url')
 const staticRoute = require('./routes/staticRouter')
@@ -22,6 +23,7 @@ app.set('views', path.resolve("./views"))
 app.use(express.json())
 app.use(express.urlencoded({extended: false}))
 app.use(cookieParser());
+app.use(checkForAuthentication);
 
 // app.get('/test', async(req, res) => {
 //     const allUrls = await URL.find({});
@@ -30,8 +32,8 @@ app.use(cookieParser());
 //     })
 // })
 
-app.use('/url',restrictToLoggedInUserOnly, urlRoute)
-app.use('/', checkAuth, staticRoute)
+app.use('/url', restrictTo(["NORMAL", "ADMIN"]), urlRoute)
+app.use('/', staticRoute)
 app.use('/user', userRoute)
 
 app.get('/url/:shortId', async(req, res) => {
