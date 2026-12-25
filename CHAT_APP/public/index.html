@@ -8,11 +8,58 @@
 <body>
     <h1>Chatting.....</h1>
 
-    <button onclick="createConnection()">Create WS Connection</button>
+    <input type="text" id="message" laceholder="Enter something...">
+    <button id="sendBtn">Send</button>
+
+    <div id="messages"></div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-        const socket = io();
+        // const socket = io();
+
+        // const sendBtn = document.getElementById('sendBtn');
+        // const messageInput = document.getElementById('message');
+        // sendBtn.addEventListener("click", (e)=> {
+        //     const message = messageInput.value;
+        //     console.log(message);
+        //     socket.emit("user-message", message);
+        // })
+
+    const socket = io();
+
+    console.log("Socket initialized");
+
+    socket.on("connect", () => {
+        console.log("Connected:", socket.id);
+    });
+
+    socket.on("connect_error", (error) => {
+        console.log("Connection error:", error.message);
+    });
+
+    const sendBtn = document.getElementById('sendBtn');
+    const messageInput = document.getElementById('message');
+    const allMessages = document.getElementById('messages')
+
+
+    socket.on("message", (message) => {
+        // console.log(message)
+        const p = document.createElement('p');
+        p.innerText = message;
+        allMessages.appendChild(p);
+    })
+
+    sendBtn.addEventListener("click", () => {
+        const message = messageInput.value;
+
+        console.log("Button clicked!");
+        // console.log("Message:", message);
+
+        socket.emit("user-message", message);
+
+        console.log("Message emitted!");
+    });
+
     </script>
 </body>
 </html>
